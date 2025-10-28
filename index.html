@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onlayn Test Platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent: #36D1DC;
+            --light: #F8F9FA;
+            --dark: #343A40;
+            --success: #4CAF50;
+            --warning: #FFC107;
+            --danger: #FF5722;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 2px;
+        }
+
+        h2 {
+            color: var(--dark);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px 0;
+            width: 100%;
+            font-size: 18px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .option-btn {
+            background-color: white;
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option-btn:active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .option-btn i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .option-btn:active i {
+            color: white;
+        }
+
+        #result {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        #result h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        #score {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 30px 0;
+            text-shadow: 0 2px 10px rgba(108, 99, 255, 0.2);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 6px;
+            transition: width 0.5s ease;
+        }
+
+        .question-counter {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .correct-answer {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .wrong-answer {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .result-details {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .result-card h3 {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .result-card p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        #retake-btn {
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            margin-top: 20px;
+        }
+
+        #retake-btn:hover {
+            box-shadow: 0 8px 20px rgba(54, 209, 220, 0.4);
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary);
+            top: -50px;
+            right: -50px;
+        }
+
+        .shape-2 {
+            width: 150px;
+            height: 150px;
+            background: var(--secondary);
+            bottom: -30px;
+            left: -30px;
+        }
+
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background: var(--accent);
+            top: 50%;
+            left: -20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            button {
+                padding: 14px 20px;
+                font-size: 16px;
+            }
+            
+            .option-btn {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        
+        <h1>Onlayn Test Platformasi</h1>
+        <div id="quiz-container">
+            <button id="start-btn">
+                <i class="fas fa-play-circle"></i>
+                Testni Boshlash
+            </button>
+        </div>
+        <div id="result" class="hidden">
+            <h2>Test Natijalari</h2>
+            <div class="result-details">
+                <div class="result-card">
+                    <h3>To'g'ri Javoblar</h3>
+                    <p id="correct-answers">0</p>
+                </div>
+                <div class="result-card">
+                    <h3>Umumiy Savollar</h3>
+                    <p id="total-questions">0</p>
+                </div>
+                <div class="result-card">
+                    <h3>Foiz</h3>
+                    <p id="percentage">0%</p>
+                </div>
+            </div>
+            <p id="score"></p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <button id="retake-btn">
+                <i class="fas fa-redo-alt"></i>
+                Yana Takrorlash
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { question: "HTML nima?", options: ["Web sahifa strukturasini belgilaydi", "Dasturlash tili", "Veb-sayt dizayni", "Sahifa testini o'tkazadi"], answer: 0 },
+            { question: "CSS nima?", options: ["Sahifa dizayni uchun ishlatiladi", "Internetga ulanishni ta'minlaydi", "Ma'lumotlarni saqlash uchun", "Texnologiyalarni o'rganish uchun"], answer: 0 },
+            { question: "JavaScript nima?", options: ["Veb-sahifalar uchun interaktiv funksiyalarni yaratadi", "Internetga ulanishni ta'minlaydi", "Ma'lumotlarni saqlash uchun", "Sahifalar texnologiyasidir"], answer: 0 },
+            { question: "DOM nima?", options: ["Dokument obyekt modelini bildiradi", "Ma'lumotlar bazasi", "Test platformasi", "JavaScript kutubxonasi"], answer: 0 },
+            { question: "ReactJS nima?", options: ["JavaScript kutubxonasi", "Veb-sayt dizaynini yaratadi", "HTML templating texnologiyasi", "CSS preprocessor"], answer: 0 },
+            { question: "API nima?", options: ["Dasturiy interfeys", "Veb dizayner", "Server bilan bog'lanish", "Interaktiv dastur"], answer: 0 },
+            { question: "Git nima?", options: ["Versiya nazorati tizimi", "Web server", "Dasturlash tili", "CSS kutubxonasi"], answer: 0 },
+            { question: "AJAX nima?", options: ["JavaScript texnologiyasi", "Sahifa yuklanishini tezlashtiradi", "CSS texnologiyasi", "Backend texnologiyasi"], answer: 0 },
+            { question: "HTML5da video tagi qanday ishlatiladi?", options: ["<video>", "<media>", "<movie>", "<video-js>"], answer: 0 },
+            { question: "CSS flexbox nima?", options: ["Veb-sahifa dizaynini osonlashtiradi", "Sahifa interaktivligini oshiradi", "Web-server texnologiyasi", "Veb-sahifa strukturasini yaratadi"], answer: 0 },
+            { question: "Web soketlar nima?", options: ["Real vaqtli kommunikatsiya imkonini beradi", "Serverda ma'lumotlar saqlash", "Texnologiyalarning yig'indisi", "HTML5 imkoniyatlaridan biridir"], answer: 0 },
+            { question: "Bootstrap nima?", options: ["CSS va JavaScript frameworki", "JavaScript kutubxonasi", "Veb-sahifa dizayni uchun HTML elementi", "JavaScript funksiyasi"], answer: 0 },
+            { question: "Node.js nima?", options: ["Server-side JavaScript ishlash muhiti", "Veb-sahifa dizayni uchun kutubxona", "HTML preprocessor", "CSS processor"], answer: 0 },
+            { question: "CSS grid nima?", options: ["Veb-sahifa dizaynini yaratish uchun ishlatiladi", "HTML kodlari", "Web server texnologiyasi", "JavaScript kutubxonasi"], answer: 0 },
+            { question: "SVG nima?", options: ["Scalable Vector Graphics", "Scalable Video Graphics", "Standard Video Generator", "CSS kutubxonasi"], answer: 0 },
+            { question: "JSON nima?", options: ["JavaScript obyektlarini tasvirlash formati", "Sahifa dizayni formati", "Web server texnologiyasi", "Ma'lumotlar bazasini yaratish"], answer: 0 },
+            { question: "URL nima?", options: ["Uniform Resource Locator", "Universal Resource Link", "Unique Resource Locator", "Universal Reloadable Link"], answer: 0 },
+            { question: "PHP nima?", options: ["Dasturlash tili", "CSS framework", "JavaScript kutubxonasi", "Web server"], answer: 0 },
+            { question: "Vite nima?", options: ["JavaScript build tool", "Web server", "CSS framework", "JavaScript kutubxonasi"], answer: 0 },
+            { question: "Webpack nima?", options: ["JavaScript modullarini yig'uvchi", "Web server", "Sahifa dizaynini yaratish", "Node.js kutubxonasi"], answer: 0 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        const startBtn = document.getElementById('start-btn');
+        const resultDiv = document.getElementById('result');
+        const quizContainer = document.getElementById('quiz-container');
+        const scoreElement = document.getElementById('score');
+        const retakeBtn = document.getElementById('retake-btn');
+        const correctAnswersElement = document.getElementById('correct-answers');
+        const totalQuestionsElement = document.getElementById('total-questions');
+        const percentageElement = document.getElementById('percentage');
+        const progressBar = document.getElementById('progress-bar');
+
+        startBtn.addEventListener('click', startQuiz);
+
+        function startQuiz() {
+            startBtn.classList.add('hidden');
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                const questionData = questions[currentQuestionIndex];
+                const progressPercentage = ((currentQuestionIndex) / questions.length) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+                
+                quizContainer.innerHTML = `
+                    <div class="question-counter">Savol ${currentQuestionIndex + 1} / ${questions.length}</div>
+                    <h2>${questionData.question}</h2>
+                    <div class="options">
+                        ${questionData.options.map((option, index) => `
+                            <button class="option-btn" onclick="answerQuestion(${index})">
+                                <i class="fas fa-circle"></i>
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                endQuiz();
+            }
+        }
+
+        function answerQuestion(selectedIndex) {
+            const correctAnswer = questions[currentQuestionIndex].answer;
+            const isCorrect = selectedIndex === correctAnswer;
+            
+            // To'g'ri javobni ko'rsatish
+            const optionButtons = document.querySelectorAll('.option-btn');
+            optionButtons.forEach((button, index) => {
+                if (index === correctAnswer) {
+                    button.classList.add('correct-answer');
+                } else if (index === selectedIndex && !isCorrect) {
+                    button.classList.add('wrong-answer');
+                }
+                button.disabled = true;
+            });
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            userAnswers.push({
+                question: questions[currentQuestionIndex].question,
+                userAnswer: selectedIndex,
+                correctAnswer: correctAnswer,
+                isCorrect: isCorrect
+            });
+            
+            // Keyingi savolga o'tish
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1500);
+        }
+
+        function endQuiz() {
+            quizContainer.classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            
+            scoreElement.innerText = `Siz ${questions.length} ta savoldan ${score} tasiga to'g'ri javob berdingiz!`;
+            correctAnswersElement.textContent = score;
+            totalQuestionsElement.textContent = questions.length;
+            percentageElement.textContent = `${percentage}%`;
+            
+            progressBar.style.width = '100%';
+            progressBar.style.background = percentage >= 70 ? 'linear-gradient(90deg, var(--success), var(--accent))' : 
+                                          percentage >= 50 ? 'linear-gradient(90deg, var(--warning), var(--secondary))' : 
+                                          'linear-gradient(90deg, var(--danger), var(--secondary))';
+            
+            saveResultsToJSON();
+        }
+
+        function saveResultsToJSON() {
+            const results = {
+                score: score,
+                total: questions.length,
+                percentage: Math.round((score / questions.length) * 100),
+                answers: userAnswers,
+                timestamp: new Date().toISOString()
+            };
+
+            const jsonResults = JSON.stringify(results);
+            console.log(jsonResults);
+        }
+
+        retakeBtn.addEventListener('click', () => {
+            score = 0;
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            resultDiv.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            startBtn.classList.remove('hidden');
+            progressBar.style.width = '0%';
+        });
+    </script>
+</body>
+</html>
